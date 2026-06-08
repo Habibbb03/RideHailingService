@@ -5,7 +5,8 @@ require('dotenv').config();
 async function seed() {
   try {
     const connection = await mysql.createConnection({
-      host: process.env.DB_HOST || 'localhost',
+      socketPath: process.env.DB_SOCKET || undefined,
+      host: process.env.DB_SOCKET ? undefined : (process.env.DB_HOST || 'localhost'),
       user: process.env.DB_USER || 'root',
       password: process.env.DB_PASSWORD || '',
       database: process.env.DB_NAME || 'ride_hailing_db',
