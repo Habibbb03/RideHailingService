@@ -20,6 +20,8 @@ function Dashboard() {
     fetchRides();
   }, []);
 
+  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+
   const fetchRides = async () => {
     try {
       const token = localStorage.getItem('token');
@@ -27,12 +29,12 @@ function Dashboard() {
       if (!u) return;
 
       if (u.role === 'driver') {
-        const res = await axios.get('http://localhost:5000/api/driver/rides/available', {
+        const res = await axios.get(`${API_URL}/api/driver/rides/available`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setRides(res.data.rides || []);
       } else if (u.role === 'penumpang') {
-        const res = await axios.get('http://localhost:5000/api/penumpang/history', {
+        const res = await axios.get(`${API_URL}/api/penumpang/history`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setRides(res.data.rides || []);
@@ -54,7 +56,7 @@ function Dashboard() {
     e.preventDefault();
     try {
       const token = localStorage.getItem('token');
-      await axios.post('http://localhost:5000/api/penumpang/rides', {
+      await axios.post(`${API_URL}/api/penumpang/rides`, {
         pickup_location: pickup,
         dropoff_location: dropoff,
         distance: parseFloat(distance)
@@ -71,7 +73,7 @@ function Dashboard() {
   const acceptRide = async (rideId) => {
     try {
       const token = localStorage.getItem('token');
-      await axios.put(`http://localhost:5000/api/driver/rides/${rideId}/accept`, {}, {
+      await axios.put(`${API_URL}/api/driver/rides/${rideId}/accept`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       fetchRides();
